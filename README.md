@@ -142,8 +142,11 @@ streamlit run app.py
 3. **Model Card & Metrics** — validation scoreboard, validation vs sealed-test metrics,
    confusion matrices, and the full `MODEL_CARD.md`.
 
-The sidebar holds the shared threshold slider and a short model summary. Changing the
-number inputs or the slider re-runs predictions live.
+The sidebar holds the dashboard theme switcher (**Daylight** light mode by default, plus
+the dark **Midnight** and **Aurora** palettes — presentation only, no model changes), the
+shared threshold slider and a short model summary. Changing the number inputs or the
+slider re-runs predictions live. The visual system lives in `ui_theme.py` (palettes + CSS)
+and `ui_components.py` (HTML fragments), keeping `app.py` focused on behaviour.
 
 ## Input validation (before the model is called)
 
