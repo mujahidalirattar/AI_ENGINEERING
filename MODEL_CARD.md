@@ -173,9 +173,11 @@ cutoff (fewer false alarms for equal F1).
 | 0.65 | 1.000 | 0.429 | 0.600 | 3 | 0 | 4 | no |
 
 **Chosen cutoff: 0.35.** It ties with 0.30 at F1 0.80 and is preferred because it is the
-more conservative (higher) cutoff, i.e. the same F1 with fewer warnings. The default 0.50
-cutoff would miss 4 of 7 late validation orders, which contradicts the purpose of a
-"late-risk warning" — hence tuning the cutoff is treated as part of model selection.
+higher, more conservative boundary; if future orders look slightly less risky than the
+validation rows near 0.30–0.35, the 0.35 cutoff is the slower one to raise a false alarm.
+The default 0.50 cutoff would miss 4 of 7 late validation orders, which contradicts the
+purpose of a "late-risk warning" — hence tuning the cutoff is treated as part of model
+selection.
 
 ### 4.2 Locked results
 
@@ -252,9 +254,11 @@ and `delivery_mins` are shown only to explain what happened; they are never mode
 long-distance but had **1 item and only 7 minutes of estimated prep**, so the model saw a
 short total time. One of them (31) was actually late because prep overran badly (14 vs 7
 minutes). The false alarms (17, 102) were long-distance peak orders that turned out to
-have fast kitchens. Three of the four mistakes are within 1–2 minutes of the 30-minute
-boundary, which suggests that **kitchen load, prep-estimate error and dispatch/rider
-delay** are the missing signals, not that the cutoff is badly placed.
+have fast kitchens. The validation miss (order 240, 31 minutes) and the first test miss
+(order 2, 31 minutes) also landed one minute past the boundary. Misses cluster just past
+30 minutes and among low-item long-distance orders, which suggests that **kitchen load,
+prep-estimate error and dispatch/rider delay** are the missing signals, not that the
+cutoff is badly placed.
 
 ---
 
